@@ -122,7 +122,7 @@ export function IndividualInputs({
         <Label>When will you start claiming benefits?</Label>
         <div className="text-sm text-muted-foreground">
           Projected monthly benefit: <span className="font-semibold text-foreground">${Math.round(projectedMonthlyBenefit).toLocaleString()}</span>
-          <span className="text-xs ml-2">(today's dollars)</span>
+          <span className="text-xs ml-2">(today&apos;s dollars)</span>
         </div>
 
         <div className="relative py-4">
@@ -166,14 +166,14 @@ export function IndividualInputs({
         )}
         {claimingAge === 70 && (
           <div className="text-xs text-green-600 dark:text-green-500 bg-green-50 dark:bg-green-950/20 p-3 rounded-md">
-            ✓ Maximum monthly benefit! But remember: you won't collect anything until age 70 ({getYearForAge(70)}).
+            ✓ Maximum monthly benefit! But remember: you won&apos;t collect anything until age 70 ({getYearForAge(70)}).
           </div>
         )}
       </div>
 
       {/* Benefit Amount */}
       <div className="space-y-2">
-        <Label className="text-sm">Expected Monthly Benefit at Retirement <span className="text-xs text-muted-foreground">(in today's dollars)</span></Label>
+        <Label className="text-sm">Expected Monthly Benefit at Retirement <span className="text-xs text-muted-foreground">(in today&apos;s dollars)</span></Label>
 
         {/* Dollar Input */}
         <div className="space-y-1">
@@ -246,7 +246,7 @@ export function IndividualInputs({
           </Badge>
         </div>
         <p className="text-xs text-muted-foreground">
-          You'll reach full retirement age in {new Date(birthDate.getFullYear() + fra.years, birthDate.getMonth() + fra.months, birthDate.getDate()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          You&apos;ll reach full retirement age in {new Date(birthDate.getFullYear() + fra.years, birthDate.getMonth() + fra.months, birthDate.getDate()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
         </p>
         <p className="text-xs text-muted-foreground">
           💡 Change your birth date in Settings (top right) if needed.

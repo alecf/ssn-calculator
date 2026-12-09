@@ -295,7 +295,7 @@ export function CumulativeBenefitsChart({
               className="h-7 px-2 text-xs"
               onClick={() => onDisplayModeChange('today-dollars')}
             >
-              Today's $
+              Today&apos;s $
             </Button>
             <Button
               variant={displayMode === 'future-dollars' ? 'default' : 'ghost'}
