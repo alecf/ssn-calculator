@@ -127,15 +127,18 @@ export function ScenarioCard({
                   {isSelected && (
                     <span className="text-primary font-bold">✓</span>
                   )}
-                  <h3
-                    className="font-semibold text-lg cursor-text hover:text-primary hover:underline"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsEditingName(true);
-                      setEditedName(scenario.name);
-                    }}
-                  >
-                    {scenario.name}
+                  <h3 className="font-semibold text-lg">
+                    <button
+                      type="button"
+                      className="cursor-text text-left hover:text-primary hover:underline"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsEditingName(true);
+                        setEditedName(scenario.name);
+                      }}
+                    >
+                      {scenario.name}
+                    </button>
                   </h3>
                 </>
               )}

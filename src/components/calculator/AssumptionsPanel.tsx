@@ -110,6 +110,7 @@ export function AssumptionsPanel({
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
           {presets.map((p) => (
             <button
+              type="button"
               key={p.key}
               onClick={() => handlePresetClick(p.key)}
               className={`

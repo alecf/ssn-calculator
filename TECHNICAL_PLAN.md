@@ -72,8 +72,7 @@
 
 ### Development Tools
 - **Bun** - Package manager (`bun.lock`); scripts run with `bun run <script>`
-- **ESLint** - Linting
-- **Prettier** - Code formatting (to be added)
+- **Biome** - Linting (`bun run lint`) and formatting (`bun run format`), configured in `biome.json`
 - **TypeScript** - Type checking
 - **Zod** - Runtime validation for data structures
 
@@ -668,6 +667,13 @@ See AGENTS.md for:
 - Switched from npm to Bun: `package-lock.json` replaced by `bun.lock`
   (migrated, so locked versions are unchanged); CI installs with
   `bun install --frozen-lockfile`; Dependabot uses the `bun` ecosystem
+
+**Version 1.2** - Linter (2026-12-11)
+- Replaced ESLint (`eslint`, `eslint-config-next`, `eslint.config.mjs`)
+  with Biome (`biome.json`: recommended rules plus the Next.js, React and
+  test domains); `bun run lint` runs `biome lint`
+- Fixed the errors Biome reported: array-index keys, a missing button type,
+  a click-only heading, implicit-any `let`s and a hook dependency
 
 ---
 

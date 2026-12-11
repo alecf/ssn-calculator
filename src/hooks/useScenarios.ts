@@ -6,7 +6,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { Scenario } from '@/types/scenario';
 import {
   getAllScenarios,
@@ -20,12 +20,7 @@ export function useScenarios() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  // Load scenarios on mount
-  useEffect(() => {
-    loadScenarios();
-  }, []);
-
-  const loadScenarios = async () => {
+  const loadScenarios = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -37,7 +32,12 @@ export function useScenarios() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
+
+  // Load scenarios on mount
+  useEffect(() => {
+    loadScenarios();
+  }, [loadScenarios]);
 
   const save = async (scenario: Scenario) => {
     try {
