@@ -20,24 +20,31 @@ export function useScenarios() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const loadScenarios = useCallback(async () => {
+  const handleLoadError = useCallback((err: unknown) => {
+    setError(err as Error);
+    console.error('Failed to load scenarios:', err);
+  }, []);
+
+  // Load scenarios on mount. isLoading already starts true and error null, so
+  // state is only set once the read settles (no synchronous setState in the effect).
+  useEffect(() => {
+    getAllScenarios()
+      .then(setScenarios, handleLoadError)
+      .finally(() => setIsLoading(false));
+  }, [handleLoadError]);
+
+  const loadScenarios = async () => {
     try {
       setIsLoading(true);
       setError(null);
       const loaded = await getAllScenarios();
       setScenarios(loaded);
     } catch (err) {
-      setError(err as Error);
-      console.error('Failed to load scenarios:', err);
+      handleLoadError(err);
     } finally {
       setIsLoading(false);
     }
-  }, []);
-
-  // Load scenarios on mount
-  useEffect(() => {
-    loadScenarios();
-  }, [loadScenarios]);
+  };
 
   const save = async (scenario: Scenario) => {
     try {
