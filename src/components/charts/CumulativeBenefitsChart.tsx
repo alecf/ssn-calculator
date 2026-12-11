@@ -25,6 +25,7 @@ import { addInvestmentReturns } from '@/lib/calculations/financialProjections';
 
 interface CumulativeBenefitsChartProps {
   data: Array<{
+    id: string;  // Unique per series; names can repeat
     name: string;
     benefits: CumulativeBenefit[];
     yearlyBenefits: YearlyBenefit[];
@@ -46,6 +47,8 @@ interface CumulativeBenefitsChartProps {
     age: number;
     scenario1: string;
     scenario2: string;
+    scenario1Id: string;
+    scenario2Id: string;
   }>;
 }
 
@@ -105,6 +108,7 @@ const CustomTooltip = ({
             : 0;
 
           return (
+            // biome-ignore lint/suspicious/noArrayIndexKey: tooltip rows have no id and names can repeat; order is stable per render
             <div key={`tooltip-${index}`} className="text-sm">
               <div className="flex items-center gap-2 mb-1">
                 <div
@@ -172,7 +176,9 @@ export function CumulativeBenefitsChart({
   // Get all unique ages from all scenarios
   const allAges = new Set<number>();
   data.forEach((scenario) => {
-    scenario.yearlyBenefits.forEach((b) => allAges.add(b.age));
+    scenario.yearlyBenefits.forEach((b) => {
+      allAges.add(b.age);
+    });
   });
 
   // Sort ages
@@ -336,7 +342,7 @@ export function CumulativeBenefitsChart({
           <div className="text-sm text-muted-foreground">
             <span className="font-semibold">Breakeven points:</span>{' '}
             {breakevens.map((b, i) => (
-              <span key={i}>
+              <span key={`${b.scenario1Id}-${b.scenario2Id}`}>
                 age {b.age}
                 {i < breakevens.length - 1 ? ', ' : ''}
               </span>
@@ -382,9 +388,9 @@ export function CumulativeBenefitsChart({
           />
 
           {/* Breakeven reference lines */}
-          {breakevens.map((breakeven, i) => (
+          {breakevens.map((breakeven) => (
             <ReferenceLine
-              key={i}
+              key={`${breakeven.scenario1Id}-${breakeven.scenario2Id}`}
               x={breakeven.age}
               stroke="#f59e0b"
               strokeDasharray="3 3"
@@ -400,7 +406,7 @@ export function CumulativeBenefitsChart({
           {/* Lines for each scenario */}
           {data.map((scenario, index) => (
             <Line
-              key={`${scenario.name}-${index}`}
+              key={scenario.id}
               type="monotone"
               dataKey={scenario.name}
               stroke={scenario.color || COLORS[index % COLORS.length]}
@@ -415,7 +421,7 @@ export function CumulativeBenefitsChart({
       {/* Legend for claiming ages */}
       <div className="flex flex-wrap gap-4 pt-2 border-t">
         {data.map((scenario, index) => (
-          <div key={`${scenario.name}-${index}`} className="flex items-center gap-2 text-sm">
+          <div key={scenario.id} className="flex items-center gap-2 text-sm">
             <div
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: scenario.color || COLORS[index % COLORS.length] }}

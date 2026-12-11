@@ -21,7 +21,7 @@ export function useCalculations(scenario: Scenario): ScenarioResults {
     );
 
     // Calculate spousal benefit if applicable
-    let spousalBenefit;
+    let spousalBenefit: ReturnType<typeof calculateSpousalBenefit> | undefined;
     if (
       scenario.includeSpouse &&
       scenario.spouseBirthDate &&
@@ -72,7 +72,7 @@ export function useMultipleCalculations(
         scenario.claimingAge
       );
 
-      let spousalBenefit;
+      let spousalBenefit: ReturnType<typeof calculateSpousalBenefit> | undefined;
       if (
         scenario.includeSpouse &&
         scenario.spouseBirthDate &&

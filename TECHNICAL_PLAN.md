@@ -71,8 +71,8 @@
   - TypeScript support
 
 ### Development Tools
-- **ESLint** - Linting
-- **Prettier** - Code formatting (to be added)
+- **Bun** - Package manager (`bun.lock`); scripts run with `bun run <script>`
+- **Biome** - Linting (`bun run lint`) and formatting (`bun run format`), configured in `biome.json`
 - **TypeScript** - Type checking
 - **Zod** - Runtime validation for data structures
 
@@ -565,11 +565,14 @@ const nextConfig = {
 ### Build Process
 
 ```bash
+# Install dependencies
+bun install
+
 # Development
-npm run dev
+bun run dev
 
 # Production build
-npm run build
+bun run build
 # Outputs to `out/` directory
 
 # Deploy `out/` to CDN
@@ -593,7 +596,7 @@ None required (all client-side)
 
 ### Dependencies
 - Regular updates for security patches
-- Audit with `npm audit`
+- Audit with `bun audit`
 - Pin major versions in package.json
 
 ## Accessibility Plan
@@ -632,7 +635,7 @@ None required (all client-side)
 
 ## Development Guidelines
 
-See CLAUDE.md for:
+See AGENTS.md for:
 - Coding standards
 - Commit message format
 - How to update this plan
@@ -660,6 +663,22 @@ See CLAUDE.md for:
 - Component structure outlined
 - State management approach decided
 
+**Version 1.1** - Package manager (2026-12-11)
+- Switched from npm to Bun: `package-lock.json` replaced by `bun.lock`
+  (migrated, so locked versions are unchanged); CI installs with
+  `bun install --frozen-lockfile`; Dependabot uses the `bun` ecosystem
+
+**Version 1.2** - Linter (2026-12-11)
+- Replaced ESLint (`eslint`, `eslint-config-next`, `eslint.config.mjs`)
+  with Biome (`biome.json`: recommended rules plus the Next.js, React and
+  test domains); `bun run lint` runs `biome lint`
+- Fixed the errors Biome reported: array-index keys, a missing button type,
+  a click-only heading, implicit-any `let`s and a hook dependency
+
+**Version 1.3** - Node.js (2026-12-11)
+- CI runs on Node 26 (the current LTS) instead of 22; `@types/node` moved
+  from ^20 to ^26 to match
+
 ---
 
-**Note**: This technical plan should be updated as implementation progresses and technical decisions are made. See CLAUDE.md for update guidelines.
+**Note**: This technical plan should be updated as implementation progresses and technical decisions are made. See AGENTS.md for update guidelines.

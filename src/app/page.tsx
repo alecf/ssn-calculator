@@ -199,7 +199,13 @@ export default function Home() {
 
   // Calculate breakevens for all pairs of selected scenarios
   // Use the same toggle states as the chart to ensure consistent display values
-  const breakevens: Array<{ age: number; scenario1: string; scenario2: string }> = [];
+  const breakevens: Array<{
+    age: number;
+    scenario1: string;
+    scenario2: string;
+    scenario1Id: string;
+    scenario2Id: string;
+  }> = [];
   if (selectedResults.length >= 2) {
     for (let i = 0; i < selectedResults.length; i++) {
       for (let j = i + 1; j < selectedResults.length; j++) {
@@ -223,6 +229,8 @@ export default function Home() {
             age: Math.round(age),
             scenario1: r1.scenario.name,
             scenario2: r2.scenario.name,
+            scenario1Id: r1.scenario.id,
+            scenario2Id: r2.scenario.id,
           });
         }
       }
@@ -238,6 +246,7 @@ export default function Home() {
     ...(!currentScenarioMatchesSaved
       ? [
           {
+            id: 'current',
             name: currentScenario.name,
             benefits: currentResults.cumulativeBenefits,
             yearlyBenefits: currentResults.yearlyBenefits,
@@ -250,6 +259,7 @@ export default function Home() {
         ]
       : []),
     ...selectedResults.map((result, i) => ({
+      id: result.scenario.id,
       name: result.scenario.name,
       benefits: result.cumulativeBenefits,
       yearlyBenefits: result.yearlyBenefits,
