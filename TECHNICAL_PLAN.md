@@ -675,6 +675,10 @@ See AGENTS.md for:
 - Fixed the errors Biome reported: array-index keys, a missing button type,
   a click-only heading, implicit-any `let`s and a hook dependency
 
+**Version 1.3** - Node.js (2026-12-11)
+- CI runs on Node 26 (the current LTS) instead of 22; `@types/node` moved
+  from ^20 to ^26 to match
+
 ---
 
 **Note**: This technical plan should be updated as implementation progresses and technical decisions are made. See AGENTS.md for update guidelines.
