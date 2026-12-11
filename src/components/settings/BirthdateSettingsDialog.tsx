@@ -193,7 +193,7 @@ export function SettingsDialog({
 
           {/* Spouse Birthdate */}
           <div className="space-y-3 border-t pt-4">
-            <h3 className="font-semibold">Spouse's Birth Date</h3>
+            <h3 className="font-semibold">Spouse&apos;s Birth Date</h3>
             <p className="text-xs text-muted-foreground">
               {localIncludeSpouse
                 ? 'Your spouse\'s birth date is included in scenarios.'
