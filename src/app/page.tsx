@@ -170,13 +170,17 @@ export default function Home() {
   const expectedBenefit = Math.round((projectedMaxBenefit * desiredBenefitPercentage) / 100);
 
   // Sync currentScenario.benefitAmount with the calculated expectedBenefit
-  // This ensures that when the percentage changes, the scenario's benefitAmount is updated
-  useEffect(() => {
+  // This ensures that when the percentage changes, the scenario's benefitAmount is updated.
+  // Done during render (not in an effect) to avoid a cascading re-render:
+  // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+  const [syncedBenefit, setSyncedBenefit] = useState<number | null>(null);
+  if (syncedBenefit !== expectedBenefit) {
+    setSyncedBenefit(expectedBenefit);
     setCurrentScenario((prev) => ({
       ...prev,
       benefitAmount: expectedBenefit,
     }));
-  }, [expectedBenefit]);
+  }
 
   // Create an updated scenario with the recalculated benefit
   const scenarioWithCalculatedBenefit: Scenario = {
