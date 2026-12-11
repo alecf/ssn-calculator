@@ -39,7 +39,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitest/ui": "^4.0.8",
+    "@vitest/ui": "^5.1.2",
     "baseline-browser-mapping": "^2.11.21",
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4",
