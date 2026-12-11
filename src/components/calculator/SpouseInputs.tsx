@@ -88,7 +88,7 @@ export function SpouseInputs({
 
       {/* Spouse's Own Benefit Amount */}
       <div className="space-y-3">
-        <Label>Spouse's Own Monthly Benefit at FRA</Label>
+        <Label>Spouse&apos;s Own Monthly Benefit at FRA</Label>
         <div className="space-y-2">
           <Slider
             value={[benefitPercent]}
@@ -155,7 +155,7 @@ export function SpouseInputs({
                 <span className="font-semibold">
                   ${Math.round(spousalCalc.ownBenefit).toLocaleString()}/month
                 </span>{' '}
-                because it's higher than the spousal benefit of{' '}
+                because it&apos;s higher than the spousal benefit of{' '}
                 ${Math.round(spousalCalc.spousalBenefit).toLocaleString()}/month
                 (50% of your benefit).
               </div>
@@ -170,7 +170,7 @@ export function SpouseInputs({
                 <span className="font-semibold">
                   ${Math.round(spousalCalc.spousalBenefit).toLocaleString()}/month
                 </span>{' '}
-                (50% of your benefit) because it's higher than their own benefit of{' '}
+                (50% of your benefit) because it&apos;s higher than their own benefit of{' '}
                 ${Math.round(spousalCalc.ownBenefit).toLocaleString()}/month.
               </div>
             </div>

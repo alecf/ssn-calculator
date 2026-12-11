@@ -54,6 +54,19 @@ export async function saveScenario(scenario: Scenario): Promise<void> {
   }
 }
 
+/** Raw shape read from IndexedDB: dates and numbers may be serialized as strings. */
+type DateLike = string | number | Date;
+type StoredScenario = Omit<
+  Scenario,
+  'createdAt' | 'updatedAt' | 'birthDate' | 'spouseBirthDate' | 'lifetimeAge'
+> & {
+  createdAt: DateLike;
+  updatedAt: DateLike;
+  birthDate: DateLike;
+  spouseBirthDate?: DateLike | null;
+  lifetimeAge: number | string;
+};
+
 /**
  * Get a scenario by ID
  *
@@ -61,7 +74,7 @@ export async function saveScenario(scenario: Scenario): Promise<void> {
  * @returns Scenario or null if not found
  */
 export async function getScenario(id: string): Promise<Scenario | null> {
-  const scenario = await get<any>(getScenarioKey(id));
+  const scenario = await get<StoredScenario>(getScenarioKey(id));
 
   if (!scenario) {
     return null;
