@@ -71,6 +71,7 @@
   - TypeScript support
 
 ### Development Tools
+- **Bun** - Package manager (`bun.lock`); scripts run with `bun run <script>`
 - **ESLint** - Linting
 - **Prettier** - Code formatting (to be added)
 - **TypeScript** - Type checking
@@ -565,11 +566,14 @@ const nextConfig = {
 ### Build Process
 
 ```bash
+# Install dependencies
+bun install
+
 # Development
-npm run dev
+bun run dev
 
 # Production build
-npm run build
+bun run build
 # Outputs to `out/` directory
 
 # Deploy `out/` to CDN
@@ -593,7 +597,7 @@ None required (all client-side)
 
 ### Dependencies
 - Regular updates for security patches
-- Audit with `npm audit`
+- Audit with `bun audit`
 - Pin major versions in package.json
 
 ## Accessibility Plan
@@ -659,6 +663,11 @@ See AGENTS.md for:
 - Tech stack selected
 - Component structure outlined
 - State management approach decided
+
+**Version 1.1** - Package manager (2026-12-11)
+- Switched from npm to Bun: `package-lock.json` replaced by `bun.lock`
+  (migrated, so locked versions are unchanged); CI installs with
+  `bun install --frozen-lockfile`; Dependabot uses the `bun` ecosystem
 
 ---
 
