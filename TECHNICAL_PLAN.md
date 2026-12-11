@@ -632,7 +632,7 @@ None required (all client-side)
 
 ## Development Guidelines
 
-See CLAUDE.md for:
+See AGENTS.md for:
 - Coding standards
 - Commit message format
 - How to update this plan
@@ -662,4 +662,4 @@ See CLAUDE.md for:
 
 ---
 
-**Note**: This technical plan should be updated as implementation progresses and technical decisions are made. See CLAUDE.md for update guidelines.
+**Note**: This technical plan should be updated as implementation progresses and technical decisions are made. See AGENTS.md for update guidelines.

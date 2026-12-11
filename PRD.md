@@ -345,4 +345,4 @@ interface Scenario {
 
 ---
 
-**Note**: This PRD is a living document and should be updated as requirements evolve during development. See CLAUDE.md for development guidelines.
+**Note**: This PRD is a living document and should be updated as requirements evolve during development. See AGENTS.md for development guidelines.
